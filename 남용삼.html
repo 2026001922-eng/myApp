@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Swiper demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+
+  <!-- Link Swiper's CSS -->
+
+  <link 
+  rel="stylesheet" 
+href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" 
+/>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+   <!-- Axios 활성화-->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <!-- Demo styles -->
+  <!-- CSS 코드 -->
+
+  <style>
+
+    html,
+    body {
+      position: relative;
+      height: 100%;
+    }
+
+    body {
+      background: #ffffff;
+      font-family:
+        Helvetica Neue,
+        Helvetica,
+        Arial,
+        sans-serif;
+      font-size: 14px;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .swiper {
+      width: 500px;
+      height: 500px;
+    }
+
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #ffffff;
+
+      display: flex;
+      justify-content: center; /* 가로 길이 좌우 기준 정중앙 배치 */
+      align-items: center;     /* 세로 높이 상하 기준 정중앙 배치 */
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;  /* 이미지 슬라이드 가로 길이 꽉 채움 */
+      height: 100%; /* 이미지 슬라이드 세로 높이 꽉 채움 */
+
+      object-fit: cover;  /* 이미지가 찌그러지지 않고 예쁜 비율을 유지하며 꽉 차도록 자름 */
+    }
+
+    .auto-btn {
+      position: absolute;
+      right: 20px;
+      bottom: 10px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+      padding: 5px 7px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+    }
+
+    .auto-btn:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Swiper -->
+
+  <div class="swiper mySwiper">
+
+    <div class="swiper-wrapper">
+      
+        <div class="swiper-slide"><img src="https://picsum.photos/seed/1/600"></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/seed/2/600"></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/seed/3/600"></div>   
+        <div class="swiper-slide"><img src="https://picsum.photos/seed/4/600"></div>   
+        <div class="swiper-slide"><img src="https://picsum.photos/seed/5/600"></div>   
+        
+    </div>
+
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+
+    <div class="swiper-pagination"></div>
+
+    <div class="auto-btn" id="autoBtn" onClick="clickPlay()">Pause</div>
+    
+  </div>
+
+
+  <script>
+
+    async function getData() {
+
+      try {
+        //Api 연동
+        const response = await axios.get("https://jsonplaceholder.typicode.com/photos?_limit=10");
+        
+        console.log("성공! ", response.data);
+
+        for (let i = 0; i < response.data.length; i++) {
+
+        //console.log(i + ": " + response.data[i].url);
+
+           swiper.appendSlide(['<div class="swiper-slide">' + '<img src="response.data[i].url" + response.data[i].title + "">' + '</div>']);
+        }
+      }
+      
+      catch (error) {
+        console.log("통신 실패 : ", error.message);
+        alert("데이터 통신 실패!!");
+      }
+
+    }
+
+    getData();  // 함수 실행
+
+    function clickPlay() {
+
+      if (swiper.autoplay.running == true) {
+        swiper.autoplay.stop();
+        document.getElementById("autoBtn").innerText = "Start";
+      }
+
+      else {
+        swiper.autoplay.start();
+        document.getElementById("autoBtn").innerText = "Pause";
+      }
+
+    }
+
+    /*let*/ var swiper = new Swiper('.mySwiper', {
+
+      navigation: { //네비게이션, 옵션 추가
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',  // 방금 전 콤마 깜빡
+      },
+
+      pagination: {  //페이지네이션, 옵션 추가
+        el: '.swiper-pagination',
+        clickable: true,  //클릭하여 이동 가능  // 방금 전 콤마 깜빡
+      },
+
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+
+    }
+  );
+  </script>
+</body>
+</html>
